@@ -51,7 +51,8 @@ Shape the commits:
 Write messages following applicable user instructions and repository conventions.
 Where these do not specify language or format, infer the missing aspects from
 recent ordinary commits. Default to English and Conventional Commits when no
-trend shows. State what changed; add why only from a sourced inference.
+trend shows. State what changed; add background or motivation at the end of the
+body only when supported by a sourced inference.
 
 Author new commits as the current git user. Add every distinct author email in
 the range other than the current user's as a `Co-Authored-By` trailer on each
