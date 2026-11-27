@@ -135,10 +135,10 @@ cannot carry over and the report says so.
 
 ### Messages
 
-Repository conventions come first. Otherwise language and format are inferred
-from recent ordinary commits, with Conventional Commits as the default, and the
-skill asks when there is no trend. The body states what changed; a reason
-appears only when backed by a sourced inference.
+Messages follow applicable user instructions and repository conventions. When
+these do not specify language or format, missing aspects are inferred from recent
+ordinary commits, with English and Conventional Commits as defaults. The body
+states what changed; a reason appears only when backed by a sourced inference.
 
 ### Naming
 

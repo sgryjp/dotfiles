@@ -48,9 +48,10 @@ Shape the commits:
   belong to.
 - Split out refactoring, formatting, and renames that explain themselves.
 
-Write messages in the repository's convention; without one, infer language and
-format from recent ordinary commits (Conventional Commits by default) and ask
-when no trend shows. State what changed; add why only from a sourced inference.
+Write messages following applicable user instructions and repository conventions.
+Where these do not specify language or format, infer the missing aspects from
+recent ordinary commits. Default to English and Conventional Commits when no
+trend shows. State what changed; add why only from a sourced inference.
 
 Author new commits as the current git user. Add every distinct author email in
 the range other than the current user's as a `Co-Authored-By` trailer on each
