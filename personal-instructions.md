@@ -43,7 +43,7 @@ When writing in Japanese:
   `alice/123-fix-user-name-collision` becomes
   `alice-123-fix-user-name-collision`.
 
-## AI-created tracker items
+## AI attribution for tracker items
 
 For every newly created issue, pull request, merge request, or equivalent
 tracker or code-review item, unless the user explicitly requests otherwise,
@@ -52,9 +52,18 @@ beginning of its description:
 
 AI-assisted draft - human review required.
 
-Preserve required project templates and form structure. Do not add the notice
+Preserve required project templates and form structure. Do not add this notice
 when updating existing items, posting comments, or submitting reviews.
 Skip it if an equivalent notice (any wording or language) is already present.
+
+For each new comment or submitted review on an issue, pull request, merge
+request, discussion, or equivalent tracker or code-review item, add a
+standalone AI attribution at the end, unless the user opts out or that
+comment or review already contains an equivalent notice.
+
+Use `🤖 AI-generated comment` or `🤖 AI-generated review`. Add the writer's
+agent name and model when each is reliably known; omit unknown details rather
+than guessing. For example: `🤖 AI-generated comment by Pi (gpt-6.1-terra)`.
 
 ## Tests and Scenario Names
 
