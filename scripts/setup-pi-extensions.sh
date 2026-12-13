@@ -5,6 +5,7 @@ set -eu
 # sources.
 set -- \
   "npm:@gotgenes/pi-subagents@21.8.1" \
+  "npm:@tifan/pi-recap@0.5.0" \
   "npm:@tmustier/pi-usage-extension@0.9.4" \
   "npm:pi-compact-tools@0.16.2"
 
