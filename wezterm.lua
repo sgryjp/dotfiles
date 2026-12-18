@@ -41,8 +41,6 @@ end
 -- Platform-specific behavior
 if is_windows then
   config.default_prog = { "nu", "-l" }
-  config.window_background_opacity = 0
-  config.win32_system_backdrop = "Mica"
 end
 
 return config
