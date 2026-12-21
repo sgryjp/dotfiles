@@ -14,7 +14,7 @@ conform.setup({
     json = { "oxfmt", "prettier" },
     less = { "oxfmt" },
     lua = { "stylua" },
-    markdown = { "oxfmt", "prettier" },
+    markdown = { "rumdl" },
     nu = { "nufmt" },
     python = { "ruff_format" },
     rust = { "trim_whitespace", "rustfmt", lsp_format = "fallback" },
