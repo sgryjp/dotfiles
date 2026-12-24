@@ -25,6 +25,8 @@ end
 config.color_scheme = scheme_for_appearance(get_appearance())
 config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 config.integrated_title_buttons = { "Hide", "Maximize", "Close" }
+config.initial_cols = 100
+config.initial_rows = 32
 
 -- Font
 config.font = wezterm.font_with_fallback({
