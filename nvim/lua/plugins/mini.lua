@@ -3,6 +3,8 @@ if not mini_available then
   return
 end
 
+local sl = require("mini.statusline")
+
 require("mini.diff").setup({})
 require("mini.surround").setup({})
 if not vim.g.vscode then
@@ -14,7 +16,36 @@ if not vim.g.vscode then
   require("mini.notify").setup({
     window = { max_width_share = 0.5 },
   })
-  require("mini.statusline").setup({})
+  sl.setup({
+    content = {
+      -- Default with a macro recording indicator
+      active = function()
+        local mode, mode_hl = sl.section_mode({ trunc_width = 120 })
+        local git = sl.section_git({ trunc_width = 40 })
+        local diff = sl.section_diff({ trunc_width = 75 })
+        local diagnostics = sl.section_diagnostics({ trunc_width = 75 })
+        local lsp = sl.section_lsp({ trunc_width = 75 })
+        local filename = sl.section_filename({ trunc_width = 140 })
+        local fileinfo = sl.section_fileinfo({ trunc_width = 120 })
+        local location = sl.section_location({ trunc_width = 75 })
+        local search = sl.section_searchcount({ trunc_width = 75 })
+
+        local reg = vim.fn.reg_recording()
+        local macro = reg ~= "" and ("REC @" .. reg) or ""
+
+        return sl.combine_groups({
+          { hl = mode_hl, strings = { mode } },
+          { hl = "MiniStatuslineDevinfo", strings = { git, diff, diagnostics, lsp } },
+          "%<", -- Mark the general truncation point
+          { hl = "MiniStatuslineFilename", strings = { filename } },
+          "%=", -- End left alignment
+          { hl = "DiagnosticWarn", strings = { macro } },
+          { hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+          { hl = mode_hl, strings = { search, location } },
+        })
+      end,
+    },
+  })
   require("mini.surround").setup({})
   require("mini.trailspace").setup({})
 
